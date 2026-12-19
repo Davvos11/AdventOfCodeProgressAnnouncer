@@ -13,6 +13,9 @@ spec:
     spec:
       backoffLimit: 0
       activeDeadlineSeconds: 600
+      # A finished Job is removed after a day: one failed run (e.g. the node short on memory)
+      # otherwise keeps KubeJobFailed firing, and repeating every 12h, until the next failure.
+      ttlSecondsAfterFinished: 86400
       template:
         spec:
           restartPolicy: Never
